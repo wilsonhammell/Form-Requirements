@@ -40,9 +40,6 @@ const server = createServer((req, res) => {
   res.writeHead(200, {
     'Content-Type': TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',
-    // Form Menu loads rebuild.html in a sandboxed frame, which has no origin,
-    // so even this folder's own files count as cross origin there.
-    'Access-Control-Allow-Origin': '*',
   });
   createReadStream(file).pipe(res);
 });
